@@ -243,9 +243,9 @@ fn python_literal_edge_cases_and_missing_inlet() {
 }
 
 #[test]
-fn cli_defaults_to_com3_and_parses_options() {
+fn cli_defaults_to_com4_and_parses_options() {
     let default_cli = Cli::try_parse_from(["kapok501_emulator"]).unwrap();
-    assert_eq!(default_cli.port, "COM3");
+    assert_eq!(default_cli.port, "COM4");
     assert_eq!(default_cli.baud, 9600);
     assert!(default_cli.file.is_none());
     assert!((default_cli.speed - 1.0).abs() < 1e-9);
