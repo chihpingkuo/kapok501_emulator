@@ -13,7 +13,7 @@ use clap::Parser;
 #[command(name = "kapok501_emulator", version, about, long_about = None)]
 pub struct Cli {
     /// Serial port to use for Modbus ASCII communication
-    #[arg(short = 'p', long = "port", default_value = "COM3")]
+    #[arg(short = 'p', long = "port", default_value = "COM4")]
     pub port: String,
 
     /// Serial port baud rate (Kapok 501 default: 9600, 8, N, 1)

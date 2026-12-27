@@ -1,5 +1,5 @@
 
-# Run on default serial port (COM3, 9600 8N1) using data/sample1.alog
+# Run on default serial port (COM4, 9600 8N1) using data/sample1.alog
 cargo run --release
 
 # Specify a custom serial port and .alog file
