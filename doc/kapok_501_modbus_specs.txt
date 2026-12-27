@@ -1,0 +1,48 @@
+MODBUS ASCII with baud 9600, 8, N, 1 
+
+DELTA DTA/DTB 
+channel 1 (PV): register=18176, function=3, float=false, divider=1/10
+channel 2 (SV): register=18177, function=3, float=false, divider=1/10
+
+# Artisan (Kapok USB inlet) ET
+modbus slave id 1 
+registry 18176
+quantity 1
+
+# Artisan (Kapok USB inlet) BT
+modbus slave id 2 
+registry 18176
+quantity 1
+
+# Artisan (Kapok USB inlet) inlet
+modbus slave id 3 
+registry 18176
+quantity 1
+
+# request data
+3a 30 31 30 33 34 37 30 30 30 30 30 31 42 34 0d 0a 
+ :  0  1  0  3  4  7  0  0  0  0  0  1  B  4 CR LF
+
+# request framing
+ :    start
+01    address (slave id)
+03    function (read holding register) 
+47 00 holding register address( = dec 18176)
+00 01 quantity
+B4    LRC (from 01 03 47 00 00 01)
+CR LF end
+
+# response data
+3a 30 31 30 33 30 32 30 31 31 44 44 43 0d 0a
+ :  0  1  0  3  0  2  0  1  1  D  D  C CR LF 
+ 
+# response framing
+ :    start
+01    address (slave id)
+03    function (read holding register) 
+02    number of data
+01 1D data (= dec 285, divide by 10 = temperature reading 28.5)
+DC    LRC (from 01 03 02 01 1D) 
+CR LF end
+  
+
